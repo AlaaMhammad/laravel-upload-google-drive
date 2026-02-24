@@ -8,7 +8,7 @@
     @vite('resources/css/app.css')
 </head>
 
-<body class="bg-gray-100 min-h-screen ">
+<body class="bg-gray-100 min-h-100vh ">
 
     <div class="flex items-center justify-center mt-52">
 
@@ -22,7 +22,7 @@
 
                     <div class="space-y-2">
                         <label for="file"
-                            class="flex flex-col items-center justify-center w-full h-32 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100 relative overflow-hidden">
+                            class="flex flex-col items-center justify-center w-full h-32 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100 relative overflow-hidden  @error('file') border-red-500 @enderror">
 
                             <div id="upload-placeholder" class="flex flex-col items-center justify-center">
                                 <p class="mb-2 text-sm text-gray-500">
@@ -37,6 +37,9 @@
                                 onchange="previewFile(event)" />
                         </label>
                     </div>
+                    @error('file')
+                        <div class="text-red-500 text-sm mt-1">{{ $message }}</div>
+                    @enderror
             </div>
 
             <div>
